@@ -26,7 +26,7 @@ schedule-on-finalize = { package = "schedule-on-finalize", path = "../../modules
 [dependencies.parity-scale-codec]
 default-features = false
 features = ['derive']
-version = '1.0.6' # v1.0.0 indevhub/node-template
+version = '1.0.6'
 
 [dependencies.rstd]
 default-features = false

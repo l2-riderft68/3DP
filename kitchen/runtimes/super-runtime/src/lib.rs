@@ -258,6 +258,20 @@ impl sudo::Trait for Runtime {
 	type Proposal = Call;
 }
 
+parameter_types! {
+	pub const TransactionBaseFee: u128 = 0;
+	pub const TransactionByteFee: u128 = 1;
+}
+
+impl transaction_payment::Trait for Runtime {
+	type Currency = balances::Module<Runtime>;
+	type OnTransactionPayment = ();
+	type TransactionBaseFee = TransactionBaseFee;
+	type TransactionByteFee = TransactionByteFee;
+	type WeightToFee = ConvertInto;
+	type FeeMultiplierUpdate = ();
+}
+
 // ---------------------- Recipe Runtime Configurations ----------------------
 impl simple_event::Trait for Runtime {
 	type Event = Event;
@@ -319,20 +333,6 @@ impl check_membership::Trait for Runtime {
 impl schedule_on_finalize::Trait for Runtime {
 	type Event = Event;
 	type ExecutionFrequency = ClearFrequency; // for convenience (can use a different constant)
-}
-
-parameter_types! {
-	pub const TransactionBaseFee: u128 = 0;
-	pub const TransactionByteFee: u128 = 1;
-}
-
-impl transaction_payment::Trait for Runtime {
-	type Currency = balances::Module<Runtime>;
-	type OnTransactionPayment = ();
-	type TransactionBaseFee = TransactionBaseFee;
-	type TransactionByteFee = TransactionByteFee;
-	type WeightToFee = ConvertInto;
-	type FeeMultiplierUpdate = ();
 }
 
 construct_runtime!(
