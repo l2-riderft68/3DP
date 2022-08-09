@@ -15,4 +15,4 @@ std = [
 
 [dependencies]
 # Substrate packages
-sp-std = { default-features = false, git = "https://github.com/3Dpass/substrate.git", tag = "monthly-2022-05" }
+sp-std = { default-features = false, git = "https://github.com/3Dpass/substrate.git" }
