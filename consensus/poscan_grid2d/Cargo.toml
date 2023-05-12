@@ -10,7 +10,6 @@ license = "GPL-3.0-or-later"
 [dependencies]
 parity-scale-codec = { version = '3.1', default-features = false, features = ["derive"] }
 scale-info = { version = "2.0", default-features = false, features = ["derive"] }
-rand = { version = "0.8", features = ["small_rng"] }
 sha3 = "0.9"
 
 # Substrate packages
@@ -19,6 +18,7 @@ sp-api = { default-features = false, git = "https://github.com/paritytech/substr
 sp-consensus-poscan = { default-features = false, version = "0.9", path = "../../primitives/consensus/poscan" }
 sp-core = { default-features = false, git = "https://github.com/paritytech/substrate", rev = "b0777b4c7f7" }
 sp-runtime = { default-features = false, git = "https://github.com/paritytech/substrate", rev = "b0777b4c7f7" }
+poscan-algo = { default-features = false, path = "../../consensus/poscan_algo", optional = true }
 log = "0.4"
 
 p3d = { version="0.3.3", git = "https://github.com/3Dpass/p3d", tag = "v0.6.3" }
@@ -33,4 +33,5 @@ std = [
     "sp-consensus-poscan/std",
     "sp-core/std",
     "sp-runtime/std",
+    "poscan-algo",
 ]
